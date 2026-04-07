@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .header-section .row:nth-child(1) .col:first-child {
+            gap: 20px;
+        }
+
+        .header-section .row:nth-child(1) .col:last-child {
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .header-section .row:nth-child(1) .col:first-child>a {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-weight: bold;
+            width: 20%;
+        }
+
+        .header-section .row:nth-child(2) .col:first-child {
+            background: white;
+            border: 2px solid #639cf9;
+            padding: 8px 12px;
+            border-radius: 8px;
+            width: 60%;
+            margin-left: 20px;
+        }
+
+        .header-section .row:nth-child(2) input {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 100% !important;
+            margin-left: 10px;
+        }
+
+        .header-section .row:nth-child(2) .col:last-child {
+            gap: 20px;
+        }
+
+        .header-section .row:nth-child(3) .col {
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .container a {
+            text-decoration: none;
+            color: black;
+        }
+
+        .card img {
+            width: 220px;
+            height: 240px;
+            object-fit: contain;
+        }
+
+        .icons {
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .icons img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+        }
+
+        .d-block {
+            border-radius: 10px;
+        }
+
+        .list {
+            background-color: #d7f2e8;
+            border-radius: 10px;
+        }
+
+        .seller {
+            border-radius: 10px;
+        }
+
+
+        .icons-tag img {
+            width: 60px;
+            height: 60px;
+
+        }
+
+        .icons-tag span {
+            font-size: 14px;
+            color: black;
+            margin-top: 5px;
+            padding: 10px;
+
+        }
+
+        .product-card img {
+            height: 220px;
+            object-fit: contain;
+            background: #f8f9fa;
+        }
+
+        .rating {
+            font-size: 14px;
+            background: #f1f3f5;
+            padding: 2px 6px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .price-old {
+            text-decoration: line-through;
+            color: gray;
+            font-size: 14px;
+        }
+
+        .price-new {
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', Arial, sans-serif;
+            background-size: cover;
+
+        }
+
+        .footer {
+            background: #05070c;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .footer .container {
+            max-width: 1248px;
+        }
+
+        .footer-title {
+            color: #878787;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .footer a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 7px;
+            font-size: 12px;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer p {
+            color: #ddd;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .divider {
+            border-left: 1px solid #3a4553;
+            padding-left: 25px;
+        }
+
+        .social i {
+            font-size: 16px;
+            margin-right: 14px;
+            cursor: pointer;
+        }
+
+        .bottom-bar {
+            border-top: 1px solid #3a4553;
+            margin-top: 30px;
+            padding: 15px 0;
+            font-size: 13px;
+        }
+
+        .bottom-bar i {
+            color: #fdd835;
+            margin-right: 6px;
+        }
+
+        .payment-icons img {
+            width: 40px;
+            height: 20px;
+            margin-left: 5px;
+        }
+
+        .foot {
+            background: black;
+        }
+
+        @media (max-width: 576px) {
+            .seller .col{
+                display: flex;
+                justify-content: center;
+            }
+            .seller .card{
+                width: 85%;
+            }
+        }
+    
+        @media (max-width: 768px) {
+            .footer .row>div {
+                margin-bottom: 20px;
+            }
+
+            .divider {
+                border-left: none;
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container header-section sticky-top bg-white">
+        <div class="row row-cols-1 row-cols-sm-1 row-cols-md-2 d-flex justify-content-center justify-content-md-between align-items-center text-center">
+            <div class="col mt-2 d-flex flex-wrap justify-content-center justify-content-md-start align-items-center gap-4">
+                <a class="yellow border p-2 fst-italic text-center bg-warning" href=""><img
+                        src="https://rukminim2.flixcart.com/fk-p-flap/52/44/image/d2ecfddf891a3922.png?q=60"
+                        width="20px" alt=""> Flipkart</a>
+                <a class="p-2 fst-italic text-center" href=""><img
+                        src="https://rukminim2.flixcart.com/fk-p-flap/56/44/image/716adbc920ad1eba.png?q=60"
+                        width="20px" alt="">Minutes</a>
+                <a class="p-2 fst-italic text-center" href=""><img
+                        src="https://rukminim2.flixcart.com/fk-p-flap/58/44/image/7ab4040af860941d.png?q=60"
+                        width="30px" alt="">Travel</a>
+                <a class="p-2 fst-italic text-center" href=""><img
+                        src="https://rukminim2.flixcart.com/fk-p-flap/56/44/image/2545bc4517298b90.png?q=60"
+                        width="30px" alt="">Grocery</a>
+            </div>
+            <div class="col d-flex flex-wrap align-items-center justify-content-center jusitfy-content-md-end mt-2 mt-md-0 gap-3">
+                <a class="pin" href="">
+                    <i class="fa-solid fa-location-dot"></i>
+                    500034
+                </a>
+                <a href="" class="text-info">
+                    Select delivery location
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            </div>
+        </div>
+        <div class="row d-flex justify-content-center justify-content-md-between align-items-center mt-3">
+            <div class="col col-12 col-md-6 col-lg-8 d-flex align-items-center justify-content-center justify-content-md-start mb-3 mb-md-0">
+                <i class="fa-solid fa-magnifying-glass ms-3"></i>
+                <input type="text" placeholder="Search for Products, Brands and More" class="w-100 px-3">
+            </div>
+            <div class="col col-12 col-md-6 col-lg-4 d-flex flex-wrap align-items-center justify-content-center justify-content-md-end gap-3 gap-md-4">
+                <div>
+                    <a href="">
+                        <img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/profile-6bae67.svg"
+                            alt="">
+                        Login
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                </div>
+                <div>
+                    <a href="">More <i class="fa-solid fa-chevron-down"></i></a>
+                </div>
+                <div>
+                    <a href=""><i class="fa-solid fa-cart-shopping"></i> Cart</a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col d-flex mt-3 border-top border-bottom">
+                <div class="icons">
+                    <a class="d-flex align-items-center flex-column text-decoration-none" href=""><img
+                            src="https://static-assets-web.flixcart.com/apex-static/images/svgs/L1Nav/all.svg" alt="">
+                        For You</a>
+                </div>
+                <div class="icons">
+                    <a href=""><img
+                            src="https://static-assets-web.flixcart.com/apex-static/images/svgs/L1Nav/fashion.svg"
+                            alt=""> Fashion</a>
+                </div>
+                <div class="icons">
+                    <a href=""><img
+                            src="https://static-assets-web.flixcart.com/apex-static/images/svgs/L1Nav/mobiles.svg"
+                            alt=""> Mobiles</a>
+                </div>
+                <div class="icons">
+                    <a href=""><img
+                            src="https://static-assets-web.flixcart.com/apex-static/images/svgs/L1Nav/beauty.svg"
+                            alt=""> Beauty</a>
+                </div>
+                <div class="icons">
+                    <a href=""><img
+                            src="https://static-assets-web.flixcart.com/apex-static/images/svgs/L1Nav/electronics.svg"
+                            alt=""> Electronics</a>
+                </div>
+                <div class="icons">
+                    <a href=""><img
+                            src="https://static-assets-web.flixcart.com/apex-static/images/svgs/L1Nav/home-final.svg"
+                            alt=""> Home</a>
+                </div>
+                <div class="icons">
+                    <a href=""><img src="https://static-assets-web.flixcart.com/apex-static/images/svgs/L1Nav/tv.svg"
+                            alt=""> Appliances</a>
+                </div>
+                <div class="icons">
+                    <a class="d-flex align-items-center flex-column text-decoration-none" href=""><img
+                            src="https://static-assets-web.flixcart.com/apex-static/images/svgs/L1Nav/toy.svg" alt="">
+                        Toys</a>
+                </div>
+                <div class="icons">
+                    <a class="d-flex align-items-center flex-column text-decoration-none" href=""><img
+                            src="https://static-assets-web.flixcart.com/apex-static/images/svgs/L1Nav/food.svg" alt="">
+                        Food & H...</a>
+                </div>
+                <div class="icons">
+                    <a class="d-flex align-items-center flex-column text-decoration-none" href=""><img
+                            src="https://static-assets-web.flixcart.com/apex-static/images/svgs/L1Nav/auto-acc.svg"
+                            alt=""> Auto Acc...</a>
+                </div>
+                <div class="icons">
+                    <a class="d-flex align-items-center flex-column text-decoration-none" href=""><img
+                            src="https://static-assets-web.flixcart.com/apex-static/images/svgs/L1Nav/auto-new.svg"
+                            alt=""> 2 Wheele...</a>
+                </div>
+                <div class="icons">
+                    <a class="d-flex align-items-center flex-column text-decoration-none" href=""><img
+                            src="https://static-assets-web.flixcart.com/apex-static/images/svgs/L1Nav/sport.svg" alt="">
+                        Sports & ...</a>
+                </div>
+                <div class="icons">
+                    <a class="d-flex align-items-center flex-column text-decoration-none" href=""><img
+                            src="https://static-assets-web.flixcart.com/apex-static/images/svgs/L1Nav/books.svg" alt="">
+                        Books & ...</a>
+                </div>
+                <div class="icons">
+                    <a href=""><img
+                            src="https://static-assets-web.flixcart.com/apex-static/images/svgs/L1Nav/furniture.svg"
+                            alt=""> Furniture</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container mt-3">
+        <div id="multiCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <img src="https://rukminim2.flixcart.com/fk-p-flap/3160/1540/image/9bbee9b3f0cb10ed.png?q=60"
+                                    class="d-block w-100">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <img src="https://rukminim2.flixcart.com/fk-p-flap/3160/1540/image/0174b22012d3dc52.png?q=60"
+                                    class="d-block w-100">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <img src="https://rukminim1.flixcart.com/fk-p-flap/3160/1540/image/e213b249d60b59ae.jpg?q=60"
+                                    class="d-block w-100">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <img src="https://rukminim1.flixcart.com/fk-p-flap/3160/1540/image/2f91bb3bb755e4cb.jpg?q=60"
+                                    class="d-block w-100">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <img src="https://rukminim1.flixcart.com/fk-p-flap/3160/1540/image/b36c542c33f2c673.png?q=60"
+                                    class="d-block w-100">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <img src="https://rukminim1.flixcart.com/fk-p-flap/3160/1540/image/3929ef2345fc1932.png?q=60"
+                                    class="d-block w-100">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#multiCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#multiCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+    <div class="container mt-4">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 text-center">
+            <div class="col pics">
+                <div class="card h-100 mx-auto">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/760/1020/image/4ee023f3f1241728.png?q=60"
+                        class="card-img-top w-75 mx-auto" alt="...">
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 mx-auto">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/760/1020/image/484533a299c2d4dd.png?q=60"
+                        class="card-img-top w-75 mx-auto" alt="...">
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 mx-auto">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/760/1020/image/316407d6da4a31d4.png?q=60"
+                        class="card-img-top w-75 mx-auto" alt="...">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container list p-3 mt-4 mx-auto">
+        <h3>On everbody's list</h3>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 bg-white mt-3 m-0 seller">
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/induction-cook-top/1/h/e/2500-watt-pc-body-infrared-cooktop-all-utensil-use-able-2500-original-imahkx4ahazszyss.jpeg?q=70"
+                        alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Best Sellers</h5>
+                        <p class="card-text">From <b>₹1,499</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/l3os4280/mat/z/n/x/large-blue-border-2-blue-border1-fimmda-original-imagererwcftrfde.jpeg?q=70"
+                        alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Big Savings</h5>
+                        <p class="card-text"><b>Top Rated</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/smartwatch/s/i/u/-original-imah76jt64ffmwg4.jpeg?q=90"
+                        alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Top rated</h5>
+                        <p class="card-text"><b>Min. 70% Off</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/headphone/b/l/n/-original-imah9ayqb7p22f3d.jpeg?q=70"
+                        alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Neckband</h5>
+                        <p class="card-text"><b>Hand-picked</b></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container list p-3 mt-4">
+        <h3>Best Value on Deals</h3>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 bg-white mt-3 m-0 seller">
+            <div class="col">
+                <div class="card h-100 w-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/accessories-combo/k/m/f/ubf000wra4532-urban-forest-original-imagpzzysmcwmnsh.jpeg?q=70"
+                        class="card-img-top w-75 p-3" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Best Sellers</h5>
+                        <p class="card-text">From <b>₹1,499</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/shoe/b/v/t/7-rsl098-red-tape-white-grey-original-imah2f9fugr2h2gg.jpeg?q=70"
+                        class="card-img-top w-75" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Big Savings</h5>
+                        <p class="card-text"><b>Top Rated</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/slipper-flip-flop/p/q/k/7-ab-slid-6065-bersache-green-resized-2-original-imahc5d2y2h4fwhw.jpeg?q=70"
+                        class="card-img-top w-75" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Top rated</h5>
+                        <p class="card-text"><b>Min. 70% Off</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/backpack/f/g/c/-original-imahhnzvrzuzndxd.jpeg?q=70"
+                        class="card-img-top w-75" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Neckband</h5>
+                        <p class="card-text"><b>Hand-picked</b></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container mt-4 ">
+        <div class="col-lg-12 col-md-6 w-25"></div>
+        <h3>Brands in Spotlight</h3>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+
+            <div class="col pics">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/760/1020/image/ca216d5c16e4a4ac.png?q=60"
+                        class="card-img-top w-75" alt="...">
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/760/1020/image/966ef30bd095f459.png?q=60"
+                        class="card-img-top w-75" alt="...">
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/760/1020/image/9e834f564fc77053.png?q=60"
+                        class="card-img-top w-75" alt="...">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container mt-4">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            <div class="col pics">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/760/1020/image/3b4a06f073a7cb44.png?q=60"
+                        class="card-img-top w-75" alt="...">
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/760/1020/image/564cf9bcd7e05c5d.png?q=60"
+                        class="card-img-top w-75" alt="...">
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/fk-p-flap/760/1020/image/3b4a06f073a7cb44.png?q=60"
+                        class="card-img-top w-75" alt="...">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container list p-3 mt-4">
+        <h3>Shop for Women's Sarees</h3>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 bg-white mt-3 m-0 seller">
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/sari/f/g/9/free-bfm1036-bfm-unstitched-original-imahg5nba2gxg5bh.jpeg?q=70"
+                        class="card-img-top w-75 p-3" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-text">Upto 70% Off</h5>
+                        <p class="card-title"><b>Top Rated</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/sari/u/d/f/free-nc-satin-4-dharmee-unstitched-original-imahhvgw8h5qbmks.jpeg?q=70"
+                        class="card-img-top w-75" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Top Collection</h5>
+                        <p class="card-text"><b>Top Collection</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/sari/f/w/b/-resized-2-original-imahhbyxgb2de6az.jpeg?q=70"
+                        class="card-img-top w-75" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Top Quality</h5>
+                        <p class="card-text"><b>Plus-Products</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/shopsy-sari/p/g/i/free-newpattasareecollection-cottonstorehub-unstitched-original-imahhwfdgcmknszc.jpeg?q=70"
+                        class="card-img-top w-75" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Top Rated</h5>
+                        <p class="card-text"><b>4 Stars and Above</b></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container list p-3 mt-4">
+        <h3>In Demand</h3>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 bg-white mt-3 m-0 seller">
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/shoe/0/q/a/-resized-2-original-imahgcsvcbvhfnsf.jpeg?q=70"
+                        class="card-img-top w-75 p-3" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-text">Running Shoes</h5>
+                        <p class="card-title"><b>Minimum 40% Off</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/track-pant/w/p/f/xl-trouser-005-kajaru-original-imahfexam4z3fpkp.jpeg?q=70"
+                        class="card-img-top w-75" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Denim Relaxed Fit & More</h5>
+                        <p class="card-text"><b>From ₹249</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/sandal/8/b/i/9-fkv-player-multi-9-9-knievl-multicolor-original-imah7sua4s8g3v9j.jpeg?q=70"
+                        class="card-img-top w-100" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Men's Sandals & Floaters</h5>
+                        <p class="card-text"><b>From ₹149</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/ky90scw0/gas-stove/o/b/z/4-10-elite-4bb-bk-ci-faber-60-original-imagagyayxthkjyf.jpeg?q=70"
+                        class="card-img-top w-100" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Faber</h5>
+                        <p class="card-text"><b>3 Star+ Ratings</b></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container list p-3 mt-4">
+        <h3>Shop For Men's Ethnics</h3>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 bg-white mt-3 seller">
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/kurta/g/y/s/xxl-04-kurta-net-almora-original-imahfggnpujbgkqc.jpeg?q=70"
+                        class="card-img-top w-75 p-3" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-text">Best Brands</h5>
+                        <p class="card-title"><b>Best Selling Products</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/ethnic-set/l/i/l/l-holud-alpana-l-40-1-shattasish-boutique-original-imahhdwhjagme4zj.jpeg?q=70"
+                        class="card-img-top w-75" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Affordable Options</h5>
+                        <p class="card-text"><b>Under ₹499</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/ethnic-set/c/n/n/xl-kurta-and-pyjama-set-crystal-revenue-original-imahkmscfntfysgz.jpeg?q=70"
+                        class="card-img-top w-75" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Top Quality</h5>
+                        <p class="card-text"><b>Plus-Products</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/ethnic-set/a/z/m/m-krtpj-w-design-set-lvndr-fubar-original-imahhdrzwndnbxhm.jpeg?q=70"
+                        class="card-img-top w-75" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Top Rated</h5>
+                        <p class="card-text"><b>4 Stars and Above</b></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row w-100">
+        <div class="col col-12 col-md-6 d-flex flex-wrap w-md-25 justify-content-center mx-auto m-3 gap-3">
+            <div class="icons-tag text-center">
+                <a class="d-flex flex-column align-items-center text-decoration-none" href="">
+                    <img src="https://rukminim1.flixcart.com/fk-p-flap/136/136/image/fa2a3de2c04ceae4.jpg?q=60" alt="">
+                    <span><b>For GenZ</b></span>
+                </a>
+            </div>
+
+            <div class="icons-tag text-center">
+                <a class="d-flex flex-column align-items-center text-decoration-none" href="">
+                    <img src="https://rukminim1.flixcart.com/fk-p-flap/136/136/image/18b53b87c4f53646.png?q=60" alt="">
+                    <span><b>Flipkart</b></span>
+                </a>
+            </div>
+
+            <div class="icons-tag text-center">
+                <a class="d-flex flex-column align-items-center text-decoration-none" href="">
+                    <img src="https://rukminim1.flixcart.com/fk-p-flap/136/136/image/f17ba158f2573b9c.png?q=60" alt="">
+                    <span><b>Originals</b></span>
+                </a>
+            </div>
+
+            <div class="icons-tag text-center">
+                <a class="d-flex flex-column align-items-center text-decoration-none" href="">
+                    <img src="https://rukminim1.flixcart.com/fk-p-flap/136/136/image/5ec9725ee1bc6137.png?q=60" alt="">
+                    <span><b>Gift Cards</b></span>
+                </a>
+            </div>
+            <div class="icons-tag text-center">
+                <a class="d-flex flex-column align-items-center text-decoration-none" href="">
+                    <img src="https://rukminim1.flixcart.com/fk-p-flap/136/136/image/f09f93eeb711050d.jpg?q=60" alt="">
+                    <span><b>Sell Phone</b></span>
+                </a>
+            </div>
+            <div class="icons-tag text-center">
+                <a class="d-flex flex-column align-items-center text-decoration-none" href="">
+                    <img src="https://rukminim1.flixcart.com/fk-p-flap/136/136/image/be139300ea4da8c9.png?q=60" alt="">
+                    <span><b>Black</b></span>
+                </a>
+            </div>
+            <div class="icons-tag text-center">
+                <a class="d-flex flex-column align-items-center text-decoration-none" href="">
+                    <img src="https://rukminim1.flixcart.com/fk-p-flap/136/136/image/2146fd64b40ea493.jpg?q=60" alt="">
+                    <span><b>Supercoi..</b></span>
+                </a>
+            </div>
+            <div class="icons-tag text-center">
+                <a class="d-flex flex-column align-items-center text-decoration-none" href="">
+                    <img src="https://rukminim1.flixcart.com/fk-p-flap/136/136/image/7ee61384db3e3beb.jpg?q=60" alt="">
+                    <span><b>Next-Gen</b></span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="container list p-3 mt-0">
+        <h3>Popular Picks</h3>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 bg-white mt-3 m-0 seller">
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/night-suit/z/6/7/s-o21-night-suits-for-ladies-night-dress-for-women-pyjama-and-original-imah758uzcpafbrz.jpeg?q=70"
+                        class="card-img-top w-75 p-3" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-text">Best Picks</h5>
+                        <p class="card-title"><b>Top Rated</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/support/w/s/x/posture-corrector-belt-premium-posture-corrector-for-men-back-original-imahh589tbamzfdf.jpeg?q=70"
+                        class="card-img-top w-75" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Top Rated</h5>
+                        <p class="card-text"><b>Under ₹299</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/electric-insect-killer/r/3/h/-original-imahykuuyx6r4z6f.jpeg?q=70"
+                        class="card-img-top w-75" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Top Picks</h5>
+                        <p class="card-text"><b>Plus-Products</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/shopsy-backpack/0/6/s/unisex-spacy-with-rain-cover-and-reflective-strip-black-laptop-original-imahjnhg3px2c8ah.jpeg?q=70"
+                        class="card-img-top w-75" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">Top Rated</h5>
+                        <p class="card-text"><b>Up to 50% Off</b></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container py-4">
+        <div class="row g-3">
+
+            <!-- Product Card -->
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/face-wash/c/d/a/300-ocean-for-men-anti-acne-pimple-skin-brightening-all-skin-original-imah5gh6hayymkfv.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 4.1 (12,88,623)</div>
+                        <p class="mb-1 small text-truncate">MUUCHSTAC Ocean Face Wash</p>
+                        <div>
+                            <span class="price-old">₹897</span>
+                            <span class="price-new ms-1">₹261</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/mobile/3/3/w/-original-imahh7x7gejesgvh.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body  p-2">
+                        <div class="rating">⭐ 4.6 (313)</div>
+                        <p class="mb-1 small text-truncate">Nothing Phone (4a) Pro</p>
+                        <div>
+                            <span class="price-old">₹48,999</span>
+                            <span class="price-new ms-1">₹45,999</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/ethnic-set/d/w/h/3xl-fr-premium-clothing-women-printed-cotton-blend-kurta-set-fr-original-imahkwzrjfgxtxuz.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 4.1 (212)</div>
+                        <p class="mb-1 small text-truncate">FR Premium Clothing Set For Women</p>
+                        <div>
+                            <span class="price-old">₹1,899</span>
+                            <span class="price-new ms-1">₹364</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/face-wash/v/z/d/200-ocean-for-men-fights-acne-pimple-brighten-skin-all-skin-original-imah5gh63zgy8ph3.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 4.1 (12,88,623)</div>
+                        <p class="mb-1 small text-truncate">MUUCHSTAC Face Wash Combo</p>
+                        <div>
+                            <span class="price-old">₹598</span>
+                            <span class="price-new ms-1">₹198</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/mobile/8/l/x/-original-imahh7x7yudvrtds.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 4.1 (12,88,623)</div>
+                        <p class="mb-1 small text-truncate">Nothing Phone (4a) Pro (Black, 256 GB) (12 GB RAM)</p>
+                        <div>
+                            <span class="price-old">₹48,999</span>
+                            <span class="price-new ms-1">₹45,999</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/face-wash/1/c/c/100-magic-face-wash-with-sandalwood-saffron-glutathione-ghar-original-imahgqqtbjsuysuh.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body  p-2">
+                        <div class="rating">⭐ 4.2 (26,241)</div>
+                        <p class="mb-1 small text-truncate">Ghar Soaps Magic | With Sandalwood, Saffron & Glutathione
+                            Face Wash (100 ml)</p>
+                        <div>
+                            <span class="price-old">₹333</span>
+                            <span class="price-new ms-1">₹249</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/ethnic-set/z/f/j/s-na-haniaattire-original-imahkmt9gummraza.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 3.6 (84)</div>
+                        <p class="mb-1 small text-truncate">HANIAATTIRE Women Cotton Blend Kurta Pant Dupatta Set</p>
+                        <div>
+                            <span class="price-old">₹1,999</span>
+                            <span class="price-new ms-1">₹373</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/sari/t/v/4/free-rtc-sky-juhi-collection-unstitched-original-imahfcmpxugfexmh.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 3.7 (68)</div>
+                        <p class="mb-1 small text-truncate">MN VENTURE Embroidered Bollywood Georgette Saree (Blue)</p>
+                        <div>
+                            <span class="price-old">₹3,999</span>
+                            <span class="price-new ms-1">₹643</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/salwar-kurta-dupatta/n/u/i/xxl-chtp113478-eesaapparels-original-imahkunyugeakncx.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 4.1 (31)</div>
+                        <p class="mb-1 small text-truncate">EesaApparels Cotton Printed kurta Afghani salwar dupatta set
+                            Geometric Print Kurta</p>
+                        <div>
+                            <span class="price-old">₹1,899</span>
+                            <span class="price-new ms-1">₹363</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/mobile/q/q/t/-original-imahjyvxmppzhhy4.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body  p-2">
+                        <div class="rating">⭐ 4.6 (890)</div>
+                        <p class="mb-1 small text-truncate">OnePlus 15R 5G (Charcoal Black, 512 GB) (12 GB RAM)</p>
+                        <div>
+                            <span class="price-old">₹59,999</span>
+                            <span class="price-new ms-1">₹53,545</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/face-wash/3/x/o/-original-imahkyrxhqn6p5fy.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 4.3 (41,969)</div>
+                        <p class="mb-1 small text-truncate">Simple Kind To Skin Refreshing Facial Wash Face Wash (150
+                            ml)</p>
+                        <div>
+                            <span class="price-old">₹450</span>
+                            <span class="price-new ms-1">₹292</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/mobile/x/b/u/-original-imahadxg2fazkzub.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 4.5 (9,410)</div>
+                        <p class="mb-1 small text-truncate">Google Pixel 9A (Obsidian, 256 GB) (8 GB RAM)</p>
+                        <div>
+                            <span class="price-old">₹49,999</span>
+                            <span class="price-new ms-1">₹39,999</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img
+                        src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/face-wash/u/3/c/30-bright-even-tone-face-wash-with-niacinamide-vitamin-e-and-original-imahhgyu9sgjjrvu.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 4.1 (31)</div>
+                        <p class="mb-1 small text-truncate">Dermatouch Bright & Even Tone with Niacinamide, Vitamin E
+                            and Kojic Acid Face Wash (30 g)</p>
+                        <div>
+                            <span class="price-old">₹150</span>
+                            <span class="price-new ms-1">₹135</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/mobile/u/b/9/-original-imahgctgvmt6kjyn.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body  p-2">
+                        <div class="rating">⭐ 4.3 (12,890)</div>
+                        <p class="mb-1 small text-truncate">MOTOROLA g06 power (Pantone tapestry, 64 GB) (4 GB RAM)</p>
+                        <div>
+                            <span class="price-old">11,999</span>
+                            <span class="price-new ms-1">₹9,999</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/sari/i/4/i/free-ncseries-qvidya-unstitched-original-imahayzcnu2thgb4.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 4.1 (6,928)</div>
+                        <p class="mb-1 small text-truncate">QVIDYA Self Design, Embellished Bollywood Tussar Silk Saree
+                            (Light Green)</p>
+                        <div>
+                            <span class="price-old">₹2,500</span>
+                            <span class="price-new ms-1">₹706</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/salwar-kurta-dupatta/y/f/x/m-aa-07-xs-adreal-original-imahgvzmgbtaej6x.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 4.2 (25)</div>
+                        <p class="mb-1 small text-truncate">ADREAL Embroidered Kurta, Trouser/Pant & Dupatta Set</p>
+                        <div>
+                            <span class="price-old">₹1,999</span>
+                            <span class="price-new ms-1">₹488</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/ethnic-set/l/v/u/s-01kurta-set-krikan-original-imahc4bymwnwmdhd.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 4.1 (3,389)</div>
+                        <p class="mb-1 small text-truncate">KriKan Men Viscose Rayon Kurta Pyjama Set</p>
+                        <div>
+                            <span class="price-old">₹2,499</span>
+                            <span class="price-new ms-1">₹570</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/mobile/z/m/e/-original-imahhhfv5ffnzjbv.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body  p-2">
+                        <div class="rating">⭐ 4.6 (3,548)</div>
+                        <p class="mb-1 small text-truncate">vivo T5x 5G (Star Silver, 128 GB) (6 GB RAM)</p>
+                        <div>
+                            <span class="price-old">₹28,999</span>
+                            <span class="price-new ms-1">₹18,999</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm h-100">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/face-wash/i/b/b/-original-imahh7fevqf4t64h.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 4.3 (2,540)</div>
+                        <p class="mb-1 small text-truncate">ETHIGLO Skin Lightening |Deeply Clean with Kojic Acid,
+                            Niacinamide & Vitamin C Face Wash (70 ml)</p>
+                        <div>
+                            <span class="price-old">₹260</span>
+                            <span class="price-new ms-1">₹258</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card product-card border-0 shadow-sm">
+                    <img src="https://rukminim1.flixcart.com/image/1536/1536/xif0q/mobile/x/b/u/-original-imahadxg2fazkzub.jpeg?q=90"
+                        class="card-img-top w-100">
+                    <div class="card-body p-2">
+                        <div class="rating">⭐ 4.2 (3,025)</div>
+                        <p class="mb-1 small text-truncate">Tankori Woven Kanjivaram Tissue Saree (Magenta)</p>
+                        <div>
+                            <span class="price-old">₹2,499</span>
+                            <span class="price-new ms-1">₹964</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer pt-5 pb-3 m-0">
+        <div class="container-fluid text-center text-md-start">
+            <div class="row gy-4">
+                <div class="col-12 col-sm-6 col-md-2">
+                    <div class="footer-title">ABOUT</div>
+                    <a href="#">Contact Us</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Flipkart Stories</a>
+                    <a href="#">Press</a>
+                    <a href="#">Corporate Information</a>
+                </div>
+
+
+                <div class="col-12 col-sm-6 col-md-2">
+                    <div class="footer-title">GROUP COMPANIES</div>
+                    <a href="#">Myntra</a>
+                    <a href="#">Cleartrip</a>
+                    <a href="#">Shopsy</a>
+                </div>
+
+
+                <div class="col-12 col-sm-6 col-md-2">
+                    <div class="footer-title">HELP</div>
+                    <a href="#">Payments</a>
+                    <a href="#">Shipping</a>
+                    <a href="#">Cancellation & Returns</a>
+                    <a href="#">FAQ</a>
+                </div>
+
+
+                <div class="col-12 col-sm-6 col-md-2">
+                    <div class="footer-title">CONSUMER POLICY</div>
+                    <a href="#">Cancellation & Returns</a>
+                    <a href="#">Terms Of Use</a>
+                    <a href="#">Security</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Sitemap</a>
+                    <a href="#">Grievance Redressal</a>
+                    <a href="#">EPR Compliance</a>
+                    <a href="#">FSSAI Food Safety Connect</a>
+                </div>
+
+
+                <div class="col-12 col-sm-6 col-md-2 divider">
+                    <div class="footer-title">Mail Us:</div>
+                    <p>
+                        Flipkart Internet Private Limited,<br>
+                        Buildings Alyssa, Begonia &<br>
+                        Clove Embassy Tech Village,<br>
+                        Outer Ring Road, Devarabeesanahalli Village,<br>
+                        Bengaluru, 560103,<br>
+                        Karnataka, India
+                    </p>
+
+                    <div class="footer-title mt-3">Social:</div>
+                    <div class="social">
+                        <i class="fab fa-facebook"></i>
+                        <i class="fab fa-x-twitter"></i>
+                        <i class="fab fa-youtube"></i>
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </div>
+
+
+                <div class="col-12 col-sm-6 col-md-2">
+                    <div class="footer-title">Registered Office Address:</div>
+                    <p>
+                        Flipkart Internet Private Limited,<br>
+                        Buildings Alyssa, Begonia &<br>
+                        Clove Embassy Tech Village,<br>
+                        Outer Ring Road, Devarabeesanahalli Village,<br>
+                        Bengaluru, 560103,<br>
+                        Karnataka, India<br><br>
+                        CIN: U51109KA2012PTC066107<br>
+                        Telephone: 044-45614700 / 044-67415800
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="row bottom-bar align-items-center text-center text-md-start">
+
+                <div class="col-6 col-md-2">
+                    <i class="fa-solid fa-store"></i> Become a Seller
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <i class="fa-solid fa-bullhorn"></i> Advertise
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <i class="fa-solid fa-gift"></i> Gift Cards
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <i class="fa-solid fa-circle-question"></i> Help Center
+                </div>
+
+                <div class="col-12 col-md-2 text-md-center mt-2 mt-md-0">
+                    © 2007-2026 Flipkart.com
+                </div>
+
+                <div class="col-12 col-md-2 text-md-end payment-icons mt-2 mt-md-0">
+                    <!-- <img src="https://img.icons8.com/color/48/visa.png" />
+                    <img src="https://img.icons8.com/color/48/mastercard.png" />
+                    <img src="https://img.icons8.com/color/48/rupay.png" />
+                    <img src="https://img.icons8.com/color/48/discover.png" /> -->
+                    <img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/payment-method-69e7ec.svg" class="w-100" alt="">
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
